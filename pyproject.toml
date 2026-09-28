@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bbndb"
+version = "2024.1"
+description = "BBN Configuration Database"
+readme = "README.md"
+requires-python = ">=3.13"
+license = {text = "Apache 2.0 License"}
+authors = [
+    {name = "Graham Rowlands"}
+]
+keywords = ["quantum", "qubit", "instrument", "experiment", "control", "database", "configuration"]
+dependencies = [
+    "pydantic>=2.0",
+    "numpy>=1.20",
+    "networkx>=3.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/BBN-Q/bbndb"

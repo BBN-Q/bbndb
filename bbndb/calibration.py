@@ -1,23 +1,28 @@
-import numpy as np
-from copy import deepcopy
-import datetime
+from __future__ import annotations
+from typing import List, Optional
+from datetime import datetime
+from pydantic import BaseModel, Field
+from .store import store
 
-from sqlalchemy import Column, DateTime, String, Boolean, Float, Integer, ForeignKey
-from sqlalchemy.orm import relationship, backref
-from . import session 
+class Sample(BaseModel):
+    id: Optional[int] = None
+    name: str
+    calibrations: List[Calibration] = Field(default_factory=list)
 
-class Sample(session.Base):
-    __tablename__ = "sample"
-    id           = Column(Integer, primary_key=True)
-    name         = Column(String, nullable=False)
-    calibrations = relationship("Calibration", backref="sample")
+    def __init__(self, **data):
+        super().__init__(**data)
+        store.register(self)
 
-class Calibration(session.Base):
-    __tablename__ = "calibration"
-    id          = Column(Integer, primary_key=True)
-    name        = Column(String, nullable=False) # e.g. T2, or Pi2Amp
-    category    = Column(String) # e.g. Rabi, PhaseCal, etc. to distinguish between multiple cal types for same parameter
-    value       = Column(Float, nullable=False)
-    uncertainty = Column(Float)
-    date        = Column(DateTime)
-    sample_id   = Column(Integer, ForeignKey("sample.id"))
+class Calibration(BaseModel):
+    id: Optional[int] = None
+    name: str
+    category: Optional[str] = None
+    value: float
+    uncertainty: Optional[float] = None
+    date: Optional[datetime] = None
+    sample_id: Optional[int] = None
+    sample: Optional[Sample] = None
+
+    def __init__(self, **data):
+        super().__init__(**data)
+        store.register(self)
