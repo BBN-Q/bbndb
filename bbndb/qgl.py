@@ -4,12 +4,12 @@ import os
 from typing import List, Optional, Dict, Any, Union, Type, TypeVar
 from datetime import datetime
 from pydantic import BaseModel, Field, field_validator
-from .store import store
+from .store import store, StoreModel
 
 # Type variable for generic lookups
 T = TypeVar("T", bound="BaseItem")
 
-class BaseItem(BaseModel):
+class BaseItem(StoreModel):
     id: Optional[int] = None
     label: str
     
@@ -23,7 +23,7 @@ class BaseItem(BaseModel):
     def __str__(self):
         return self.__repr__()
 
-class ChannelDatabase(BaseModel):
+class ChannelDatabase(StoreModel):
     id: Optional[int] = None
     label: str
     time: Optional[datetime] = None
@@ -357,6 +357,9 @@ class Qubit(LogicalChannel):
     bias_source: Optional[DCSource] = None
     measure_chan: Optional[Measurement] = None
     bias_pairs: Dict[float, Dict[str, float]] = Field(default_factory=dict)
+    
+    # Add this to ensure Pydantic knows the type for hydration
+    model_config = {"arbitrary_types_allowed": True}
 
     
     def __init__(self, **data):

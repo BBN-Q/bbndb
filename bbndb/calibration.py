@@ -2,9 +2,9 @@ from __future__ import annotations
 from typing import List, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field
-from .store import store
+from .store import store, StoreModel
 
-class Sample(BaseModel):
+class Sample(StoreModel):
     id: Optional[int] = None
     name: str
     calibrations: List[Calibration] = Field(default_factory=list)
@@ -13,7 +13,7 @@ class Sample(BaseModel):
         super().__init__(**data)
         store.register(self)
 
-class Calibration(BaseModel):
+class Calibration(StoreModel):
     id: Optional[int] = None
     name: str
     category: Optional[str] = None

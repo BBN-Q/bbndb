@@ -3,12 +3,12 @@ import numpy as np
 import os
 from typing import List, Optional, Dict, Any, Union, Type, TypeVar
 from pydantic import BaseModel, Field, field_validator
-from .store import store
+from .store import store, StoreModel
 
 # Type variable for generic lookups
 T = TypeVar("T", bound="BaseNode")
 
-class BaseNode(BaseModel):
+class BaseNode(StoreModel):
     id: Optional[int] = None
     label: Optional[str] = None
     qubit_name: Optional[str] = None
